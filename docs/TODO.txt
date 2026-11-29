@@ -3,3 +3,7 @@
 
 		# .. siehe 'FloatingArray'.
 
+	# get values & VALUES ... mit und ohne '-'-prefix
+
+		# entsprechend @ PARSE() direkt gucken, dass '-' nur 1 char, '--' immer mehr als eines...
+
