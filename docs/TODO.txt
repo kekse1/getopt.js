@@ -7,5 +7,5 @@
 
 		# entsprechend @ PARSE() direkt gucken, dass '-' nur 1 char, '--' immer mehr als eines...
 
-		# get {short,long},{Keys,Values,VALUES}; ..! ^_^
+		# get {short,long},{Keys,KEYS,Values,VALUES}; ..! ^_^
 

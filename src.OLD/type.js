@@ -1,6 +1,6 @@
 /*
  * Copyright (c) Sebastian Kucharczyk <kuchen@kekse.biz>
- * https://norbert.com.es/
+ * https://kekse.biz/ https://github.com/kekse1/
  */
 
 //
@@ -110,6 +110,21 @@ const type = (_value, _types, _check = DEFAULT_CHECK) => {
 		case 'undef':
 			if(undef(_value)) return true;
 			break;
+		case 'encoding':
+			if(nul(_value)) return true;
+
+			if(typeof Buffer !== 'undefined')
+			{
+				if(Buffer.isEncoding(_value))
+				{
+					return true;
+				}
+			}
+			else if(string(_value, false))
+			{
+				return true;
+			}
+			break;
 	}
 	
 	return false;
@@ -164,7 +179,8 @@ const types = [
 	'null',
 	'nul',
 	'undefined',
-	'undef'
+	'undef',
+	'encoding'
 ];
 
 Reflect.defineProperty(type, 'types', {
