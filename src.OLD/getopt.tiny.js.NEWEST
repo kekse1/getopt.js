@@ -594,7 +594,7 @@ const GetOpt = getopt.GetOpt = class GetOpt extends Array
 		return result;
 	}
 
-	get values()
+	get VALUES()
 	{
 		const	result = Object.create(null),
 			keys = this._keys;
@@ -609,7 +609,7 @@ const GetOpt = getopt.GetOpt = class GetOpt extends Array
 		return	result;
 	}
 
-	get VALUES()
+	get values()
 	{
 		const	result = Object.create(null),
 			keys = this._keys;
@@ -629,9 +629,7 @@ const GetOpt = getopt.GetOpt = class GetOpt extends Array
 		
 		for(const key of keys)
 		{
-			result[this.constructor.
-				removeKeyPrefix(key)] =
-					this[key];
+			result[key] = this[key];
 		}
 		
 		return	result;
@@ -644,7 +642,9 @@ const GetOpt = getopt.GetOpt = class GetOpt extends Array
 		
 		for(const key of keys)
 		{
-			result[key] = this[key];
+			result[this.constructor.
+				removeKeyPrefix(key)] =
+					this[key];
 		}
 		
 		return	result;
@@ -657,9 +657,7 @@ const GetOpt = getopt.GetOpt = class GetOpt extends Array
 		
 		for(const key of keys)
 		{
-			result[this.constructor.
-				removeKeyPrefix(key)] =
-					this[key];
+			result[key] = this[key];
 		}
 		
 		return	result;
@@ -672,7 +670,9 @@ const GetOpt = getopt.GetOpt = class GetOpt extends Array
 		
 		for(const key of keys)
 		{
-			result[key] = this[key];
+			result[this.constructor.
+				removeKeyPrefix(key)] =
+					this[key];
 		}
 		
 		return	result;
@@ -716,6 +716,19 @@ const GetOpt = getopt.GetOpt = class GetOpt extends Array
 		return [ ... this._keys ];
 	}
 	
+	get KEYS()
+	{
+		const	result = this.keys;
+		
+		for(var i = 0; i < result.length; ++i)
+		{
+			result[i] = this.constructor.
+				removeKeyPrefix(result[i]);
+		}
+		
+		return	result;
+	}
+	
 	get shortKeys()
 	{
 		const	result = [],
@@ -742,6 +755,40 @@ const GetOpt = getopt.GetOpt = class GetOpt extends Array
 			if(keys[i][1] === '-')
 			{
 				result[j++] = keys[i];
+			}
+		}
+		
+		return	result;
+	}
+	
+	get shortKEYS()
+	{
+		const	result = [],
+			keys = this._keys;
+		
+		for(var i = 0, j = 0; i < keys.length; ++i)
+		{
+			if(keys[i][1] !== '-')
+			{
+				result[j++] = this.constructor.
+					removeKeyPrefix(keys[i]);
+			}
+		}
+		
+		return	result;
+	}
+	
+	get longKEYS()
+	{
+		const	result = [],
+			keys = this._keys;
+		
+		for(var i = 0, j = 0; i < keys.length; ++i)
+		{
+			if(keys[i][1] === '-')
+			{
+				result[j++] = this.constructor.
+					removeKeyPrefix(keys[i]);
 			}
 		}
 		
