@@ -99,10 +99,15 @@ Now (**2026-08-31**) all five modules are integrated in the one
 <br>
 
 > [!TIP]
+> See also my TINY [`TODO.txt`](./docs/TODO.txt).
+
+<!--
+> [!TIP]
 > In this `README.md` there's some text commented out (see the source of this markdown file).
 > I'll partially use it as a reference. Don't know how much of it. Just seeing ideas.
 
-<!--
+<br>
+
 ### Features
 I'm not sure if the following list is really complete. But most things are encountered here:
 

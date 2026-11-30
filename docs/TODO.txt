@@ -9,3 +9,5 @@
 
 		# get {short,long},{Keys,KEYS,Values,VALUES}; ..! ^_^
 
+		# siehe das alles im aktuell neuesten "./src.OLD/getopt.tiny.js.NEWEST"!
+
